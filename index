@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Заявка на подключение частного дома | ЭВО</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #e9f0fc 0%, #d9e3f0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .application-card {
+            max-width: 680px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px 32px 48px 32px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .application-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0b2b5c, #123e7c);
+            padding: 32px 28px 28px 28px;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo-evo {
+            display: inline-block;
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 8px;
+            font-family: 'Segoe UI', 'Arial Black', sans-serif;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin: 10px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 span {
+            background: #ffb347;
+            font-size: 1.1rem;
+            padding: 4px 14px;
+            border-radius: 60px;
+            color: #0b2b5c;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        .tariff-badge {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .tariff-item {
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(2px);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .form-container {
+            padding: 32px 28px 36px;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1f2f4e;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            padding: 14px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 24px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            background: #fefefe;
+            font-family: inherit;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: #ffb347;
+            box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2);
+        }
+
+        .double-row {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .double-row .input-group {
+            flex: 1;
+        }
+
+        .radio-group {
+            margin: 12px 0 10px;
+        }
+
+        .radio-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1f2f4e;
+        }
+
+        .radio-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .radio-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .radio-options input {
+            width: 18px;
+            height: 18px;
+            accent-color: #ffb347;
+        }
+
+        .submit-btn {
+            background: linear-gradient(95deg, #0b2b5c, #1f4a8a);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 44px;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 18px rgba(11, 43, 92, 0.2);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(95deg, #ff8c2e, #ffb347);
+            color: #0b2b5c;
+            transform: scale(1.01);
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.2);
+        }
+
+        .policy-text {
+            font-size: 0.7rem;
+            text-align: center;
+            color: #6c7a91;
+            margin-top: 24px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 420px;
+            margin: 20px;
+            padding: 32px 24px;
+            border-radius: 48px;
+            text-align: center;
+            box-shadow: 0 35px 50px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h3 {
+            font-size: 1.8rem;
+            margin: 12px 0 10px;
+            color: #0b2b5c;
+        }
+
+        .modal-content p {
+            margin: 12px 0;
+            color: #2c3e5c;
+        }
+
+        .close-modal {
+            background: #ffb347;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 550px) {
+            .hero h1 { font-size: 1.3rem; }
+            .form-container { padding: 24px 20px; }
+            .double-row { flex-direction: column; gap: 0; }
+            .logo-evo { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="application-card">
+    <div class="hero">
+        <div class="logo-evo">ЭВО</div>
+        <div class="logo-sub">быстрый интернет для дома</div>
+
+        <h1>
+            🏡 Подключение частного дома к интернету
+            <span>оставить заявку</span>
+        </h1>
+        <p>Оставьте заявку — и специалист «ЭВО» подберет лучшее решение для вашего дома в Ульяновске</p>
+        <div class="tariff-badge">
+            <div class="tariff-item">🚀 Оптоволокно до дома</div>
+            <div class="tariff-item">📺 Цифровое ТВ</div>
+            <div class="tariff-item">🏠 Для частного сектора</div>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <form id="connectForm">
+            <div class="double-row">
+                <div class="input-group">
+                    <label>👤 Ваше имя</label>
+                    <input type="text" id="fullName" placeholder="Иван Петров" required>
+                </div>
+                <div class="input-group">
+                    <label>📞 Телефон</label>
+                    <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>🏙️ Город / Населенный пункт</label>
+                <input type="text" id="city" placeholder="Ульяновск, село, деревня..." required>
+            </div>
+
+            <div class="input-group">
+                <label>📍 Точный адрес (улица, дом)</label>
+                <input type="text" id="address" placeholder="ул. Садовая, д. 15" required>
+            </div>
+
+            <div class="radio-group">
+                <div class="radio-title">🕒 Удобное время для связи</div>
+                <div class="radio-options">
+                    <label><input type="radio" name="contactTime" value="09:00-13:00"> 09:00 – 13:00</label>
+                    <label><input type="radio" name="contactTime" value="13:00-18:00"> 13:00 – 18:00</label>
+                    <label><input type="radio" name="contactTime" value="18:00-21:00"> 18:00 – 21:00</label>
+                    <label><input type="radio" name="contactTime" value="Любое"> Любое время</label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>💬 Комментарий (опционально)</label>
+                <textarea rows="2" id="comment" placeholder="Нужен ли роутер, удаленность от столба, домофон..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">📨 Отправить заявку на подключение</button>
+            <div class="policy-text">
+                Нажимая на кнопку, вы соглашаетесь с обработкой персональных данных<br>
+                и принимаете условия публичной оферты.
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="successModal" class="modal">
+    <div class="modal-content">
+        <div style="font-size: 54px;">✅</div>
+        <h3>Заявка принята!</h3>
+        <p>Спасибо, что выбрали «ЭВО».<br>Менеджер свяжется с вами в ближайшее время.</p>
+        <button class="close-modal" id="closeModalBtn">Отлично, жду</button>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ⬇️⬇️⬇️ ВСТАВЬТЕ ВАШУ ССЫЛКУ ОТ APPS SCRIPT ⬇️⬇️⬇️
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8qRr89ka-gwOcFR6t9YS7aJx_34KslnsqptKM7ZK-Q6tX6CJsSKmRS9Aw3yIjrIFp/exec';
+        // ⬆️⬆️⬆️ ⬆️⬆️⬆️
+
+        const form = document.getElementById('connectForm');
+        const modal = document.getElementById('successModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const originalBtnText = submitBtn.innerHTML;
+
+        function validatePhone(phone) {
+            const digits = phone.replace(/\D/g, '');
+            return digits.length >= 10 && digits.length <= 12;
+        }
+
+        function showModal() {
+            modal.style.display = 'flex';
+        }
+
+        function hideModal() {
+            modal.style.display = 'none';
+        }
+
+        function setLoading(isLoading) {
+            if (isLoading) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="loader"></span> Отправляем...';
+            } else {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                hideModal();
+            }
+        });
+        closeModalBtn.addEventListener('click', hideModal);
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const comment = document.getElementById('comment').value.trim();
+
+            let contactTime = '';
+            const radioButtons = document.querySelectorAll('input[name="contactTime"]');
+            for (let radio of radioButtons) {
+                if (radio.checked) {
+                    contactTime = radio.value;
+                    break;
+                }
+            }
+
+            if (!fullName) {
+                alert('Пожалуйста, укажите ваше имя');
+                return;
+            }
+            if (!phone) {
+                alert('Введите номер телефона для связи');
+                return;
+            }
+            if (!validatePhone(phone)) {
+                alert('Проверьте номер телефона. Он должен содержать минимум 10 цифр.');
+                return;
+            }
+            if (!city) {
+                alert('Укажите город или населенный пункт');
+                return;
+            }
+            if (!address) {
+                alert('Введите точный адрес для подключения');
+                return;
+            }
+            if (!contactTime) {
+                alert('Укажите удобное время для звонка');
+                return;
+            }
+
+            const applicationData = {
+                name: fullName,
+                phone: phone,
+                city: city,
+                address: address,
+                preferredTime: contactTime,
+                comment: comment || '—'
+            };
+
+            setLoading(true);
+
+            try {
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // для работы с Google Apps Script
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(applicationData)
+                });
+
+                // При mode: 'no-cors' мы не можем прочитать ответ,
+                // но запрос уходит. Считаем успехом.
+                console.log('✅ Заявка отправлена в Google Таблицу:', applicationData);
+                showModal();
+                form.reset();
+                document.getElementById('comment').value = '';
+                
+            } catch (error) {
+                console.error('❌ Ошибка отправки:', error);
+                alert('Произошла ошибка. Пожалуйста, попробуйте позже или позвоните нам.');
+            } finally {
+                setLoading(false);
+            }
+        });
+    })();
+</script>
+</body>
+</html>
